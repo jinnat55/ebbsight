@@ -1,0 +1,51 @@
+{
+ "engine": {
+  "n": 116,
+  "meanFt": 0.03842086208425548,
+  "maxFt": 0.08760535513895462,
+  "meanMin": 2.058967672413793,
+  "maxMin": 7.33535
+ },
+ "pillarPoint": {
+  "n": 10,
+  "meanFt": 0.06879774960361841,
+  "maxFt": 0.07802280832624842,
+  "meanMin": 0.7419516666666668,
+  "maxMin": 1.35725
+ },
+ "november": {
+  "n": 115,
+  "meanFt": 1.2158086956521739,
+  "minFt": 0.7069999999999999,
+  "maxFt": 2.1099999999999994,
+  "nLows": 58,
+  "lowsAboveTable": 58,
+  "minusLowsOnPaper": 17,
+  "minusLowsInReality": 5
+ },
+ "pointReyes": {
+  "n": 58,
+  "meanFt": 1.2229941482419222,
+  "sfSameDaysFt": 1.1898596491228073
+ },
+ "backtest": [
+  {
+   "leadH": 24,
+   "n": 55,
+   "tableMae": 1.1554545454545457,
+   "adjustedMae": 0.2116348484848485
+  },
+  {
+   "leadH": 72,
+   "n": 51,
+   "tableMae": 1.1554509803921573,
+   "adjustedMae": 0.2828022875816993
+  },
+  {
+   "leadH": 168,
+   "n": 43,
+   "tableMae": 1.176558139534884,
+   "adjustedMae": 0.3769612403100776
+  }
+ ]
+}

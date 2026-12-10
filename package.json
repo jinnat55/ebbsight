@@ -1,0 +1,32 @@
+{
+  "name": "ebbsight",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "esbuild src/app.js --bundle --minify --format=iife --outfile=dist/app.js",
+    "validate": "node scripts/validate.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@neaps/tide-predictor": "^0.11.0",
+    "suncalc": "^2.1.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@neaps/tide-database": "^0.10.20260924",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0"
+  },
+  "type": "module"
+}
