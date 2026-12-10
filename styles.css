@@ -115,3 +115,4 @@ table { width: 100%; border-collapse: collapse; } th, td { text-align: left; pad
   .panel section { order: 5; }
   .card { top: 100px; bottom: auto; }
 }
+.brand p, .brand h1 { text-shadow: 0 1px 3px #021218, 0 0 14px #021218cc; }
