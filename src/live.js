@@ -5,12 +5,13 @@ import snapshot from '../data/sf-dec-2026.json';
 const GAUGES = [['9415020', 'Point Reyes'], ['9414290', 'San Francisco'], ['9413450', 'Monterey']];
 const API = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter';
 
-const ymd = (d) => d.toISOString().slice(0, 10).replaceAll('-', '');
+const stamp = (d) => d.toISOString().slice(0, 16).replaceAll('-', '').replace('T', ' ');
 const iso = (s) => new Date(`${s.replace(' ', 'T')}:00Z`);
 
 async function series(station, product, now) {
-  const q = new URLSearchParams({ station, product, datum: 'MLLW', units: 'english', time_zone: 'gmt', format: 'json', interval: 'h', application: 'ebbsight',
-    begin_date: ymd(new Date(now - 48 * HOUR)), end_date: ymd(now) });
+  const q = new URLSearchParams({ station, product, datum: 'MLLW', units: 'english', time_zone: 'gmt', format: 'json', application: 'ebbsight',
+    begin_date: stamp(new Date(now - 40 * HOUR)), end_date: stamp(now) });
+  if (product === 'predictions') q.set('interval', 'h'); // measurements come every 6 minutes; we keep the full hours
   const res = await fetch(`${API}?${q}`, { signal: AbortSignal.timeout(8000) });
   const body = await res.json();
   const rows = body.data ?? body.predictions;

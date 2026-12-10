@@ -43,19 +43,22 @@
       <div class="row">
         <button type="button" id="next" class="primary" hidden>Next good day →</button>
         <button type="button" id="ics">Add to calendar</button>
+        <button type="button" id="copy">Copy link</button>
       </div>
+      <p class="note">All times are Pacific (Moss Beach).</p>
       <p class="note">The ramp is closed indefinitely (county notice, Aug 2026). Walk the Coastal Trail to Cypress Ave and use the Seal Cove stairs.
         <label>Walk each way <input id="walk" type="number" min="3" max="40" value="12" inputmode="numeric"> min</label></p>
     </section>
     <section class="offset">
-      <h3>The ocean runs <b id="offset-value">–</b> above the table</h3>
-      <input id="offset" type="range" min="0" max="2" step="0.05" aria-label="Ocean offset in feet">
+      <h3>The ocean runs <b id="offset-value">–</b> the table</h3>
+      <input id="offset" type="range" min="-1" max="3" step="0.05" aria-label="Ocean offset in feet">
       <div class="row">
         <button type="button" data-preset="measured">Measured</button>
         <button type="button" data-preset="november">November average</button>
         <button type="button" data-preset="county">County high +2</button>
       </div>
       <p class="note" id="source"></p>
+      <p class="note warn" id="stale" hidden></p>
       <p class="note warn" id="far" hidden>More than a week ahead: treat the offset as a scenario, not a forecast.</p>
     </section>
     <section>
@@ -79,19 +82,19 @@
 
 <article class="why">
   <h2>A tide table is not the ocean</h2>
-  <p>Tide tables are calculated from the moon and sun. They do not know about El Niño, warm water, wind or pressure. This autumn the sea at the Golden Gate has been well above them. San Mateo County warned of the same thing in October.</p>
+  <p>Tide tables are calculated from the moon and sun. They do not know about El Niño, warm water, wind or pressure. This autumn, at the San Francisco gauge up the coast, the sea has been well above them. San Mateo County warned of the same thing in October.</p>
   <ul class="stats">
     <li><strong id="s-paper">–</strong><span>minus tides the table promised in November 2026</span></li>
     <li><strong id="s-real">–</strong><span>that actually happened</span></li>
     <li><strong id="s-above">–</strong><span>low tides where the water sat above the table</span></li>
-    <li><strong id="s-mean">–</strong><span>average gap, measured</span></li>
+    <li><strong id="s-mean">–</strong><span>average gap, all highs and lows</span></li>
   </ul>
   <figure>
     <svg id="nov-chart" viewBox="0 0 1000 260" role="img" aria-label="November minus tides: predicted heights below zero, measured heights mostly above zero"></svg>
-    <figcaption><span class="k promised"></span> table promised <span class="k real"></span> gauge measured · feet, UTC dates, NOAA station 9414290, San Francisco</figcaption>
+    <figcaption><span class="k promised"></span> table promised <span class="k real"></span> gauge measured · 17 predicted minus tides, in order · feet, UTC dates · NOAA station 9414290, San Francisco</figcaption>
   </figure>
   <h3>Does carrying the offset forward work?</h3>
-  <p>We replayed November, using only measurements that already existed at the time of each forecast.</p>
+  <p>We replayed November’s low tides, using only measurements that already existed at the time of each forecast. The replay uses the measured highs and lows of the previous 25 hours as a stand-in for the app’s hourly average.</p>
   <table><thead><tr><th>Forecast made</th><th>Table error</th><th>Ebbsight error</th><th>Low tides</th></tr></thead><tbody id="backtest"></tbody></table>
   <p class="note">Mean absolute error of low-tide height. One month at one gauge, so treat it as evidence rather than proof.</p>
   <h3>Before you step onto the rocks</h3>

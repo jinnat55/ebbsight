@@ -15,7 +15,7 @@ Run `npm test` (8 tests) and `npm run validate`. NOAA values were retrieved on 1
 - Point Reyes agrees: +1.22 ft, against +1.19 ft in San Francisco for the same days (16 to 30 Nov)
 
 ## 3. Does the offset hold long enough to be useful?
-Each low tide is estimated using only measurements that existed at forecast time.
+Each low tide is estimated using only measurements that existed at forecast time. The replay averages the residuals of the highs and lows in the previous 25 hours; the app averages hourly readings over the same span. It is a stand-in, not the identical estimator.
 
 | Lead | Tide table mean error | With measured offset | n |
 |---|---|---|---|
@@ -36,4 +36,8 @@ Rendered in headless Chromium at 1440×900 and 390×844 with no script errors. N
 | Sky shader failed to compile, leaving a blank backdrop | Fixed the include placement |
 | Labels slid under the water-level box | Boxes are now reserved space in the label layout |
 | A November chart label read "Nov 31" because of a time-zone shift | Chart uses UTC dates and says so |
-| On phones the visit verdict sat below the day picker | Reordered so the verdict follows the 3D view |
+| On phones the visit verdict sat below the day picker | Reordered so the verdict follows the 3D view and time slider |
+| Independent AI review: negative offsets broke the slider and comparison wording | Slider covers −1 to +3 ft; wording follows the sign |
+| Same review: shared links did not scroll to their day; bad dates and times were accepted | Strip scrolls; links are validated |
+| Same review: a saved measurement could look current weeks later | Its age is shown |
+| Same review: calendar entry left out the walk back; times not labelled | Fixed; times marked Pacific |

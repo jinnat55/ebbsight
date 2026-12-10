@@ -5,22 +5,23 @@
 Built for the Peninsula Innovation Hackathon.
 
 ## The everyday problem
-A family checks the tide table, sees a "minus tide", drives to the coast and finds the good part of the reef still under water. This winter that happens a lot: measured at the Golden Gate gauge, **every one of the 58 low tides in November 2026 was higher than predicted**, by 1.2 ft on average. The table promised 17 minus tides. Five happened.
+A family checks the tide table, sees a "minus tide", drives to the coast and finds the good part of the reef still under water. This winter that happens a lot: measured at the Golden Gate gauge, **every one of the 58 low tides in November 2026 was higher than predicted**, and across all highs and lows the gap averaged 1.2 ft. The table promised 17 minus tides. Five happened.
 
 ## The one interaction
 Flip between **Tide table says** and **The ocean says**. The water moves on a 3D reef, animals disappear or reappear, and the visit plan changes with it: when to leave the parking lot, when to turn back, and how long you really have.
 
 ## Also in the box
 - 60-day planner with daylight windows under the reserve's 1 ft guidance
+- Opens on the next day where the table looks good and the ocean disagrees
 - Drag through the day, or press "Watch the tide"
 - 13 animals placed by tide zone; tap one to learn how it survives
 - Walking time for the detour while the reserve's ramp is closed
-- Add the visit to your calendar; share a link to an exact day and time
+- Add the visit to your calendar; copy a link to an exact day and time
 - Works on phones; keyboard-operable slider and a text list for what the 3D shows
 - Tide predictions are computed in your browser. If the live gauges cannot be reached, a dated saved measurement is used and labelled
 
 ## How it works
-1. **Prediction.** `@neaps/tide-predictor` evaluates NOAA's 37 harmonic constants for Pillar Point Harbor (station 9414131).
+1. **Prediction.** `@neaps/tide-predictor` evaluates NOAA's harmonic constants for Pillar Point Harbor (station 9414131).
 2. **Measurement.** The app asks NOAA for observed minus predicted water level over the last 25 hours at Point Reyes, San Francisco and Monterey, the nearest gauges that measure, and takes the median.
 3. **Plan.** Prediction plus offset, intersected with daylight, the 8 AM gate and your walking time.
 4. **Reef.** A three.js terrain modelled in feet above mean lower low water, so the water plane is the tide level.
@@ -46,7 +47,8 @@ npm run validate                 # reproduces the numbers in docs/TESTING.md
 - The offset comes from gauges up the coast, not from a sensor at Moss Beach.
 - Carrying it forward is a short-range estimate. Beyond a week it is a what-if.
 - The reef is an illustration of the tide zones, not a survey of the real rocks, and zone heights are representative.
-- The backtest covers one month at one gauge.
+- The backtest covers one month at one gauge, and uses the high and low tides of the previous 25 hours as a stand-in for the app's hourly average.
+- A live reading is not available offline; the saved one shows its age.
 
 ## Prior art
 Tide apps and tide-pool planners already exist (for example Low Tide Explorer, tidesnearby), and some sites show observed-minus-predicted water (Cal Coast Tides). What we did not find is a tool that applies the measured gap to a tide-pool visit and shows the result on the reef itself.

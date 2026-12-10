@@ -7,7 +7,7 @@ Peninsula Innovation Hackathon: start from something noticed on an ordinary day,
 - Visitors report arriving at high tide and missing the pools (reviews of Fitzgerald Marine Reserve on Yelp, Roadtrippers and personal blogs).
 - The reserve's own guide asks people to come on a tide of 1.0 ft or lower.
 - [County notice, 20 Oct 2026](https://smcgov.org/parks/news/super-el-nino-high-tides-and-possible-flooding-expected-fallwinter): the ocean is running 1 to 2 ft above typical tide tables this winter.
-- [County notice](https://smcgov.org/parks/news/fitzgerald-marine-reserve-closures): the ramp to the tide pools is closed indefinitely.
+- [County notice](https://smcgov.org/parks/news/fitzgerald-marine-reserve-closures): the ramp to the tide pools is closed indefinitely (notice dated August 2026). The same county page and the [park page](https://www.smcgov.org/parks/fitzgerald-marine-reserve) give the visit rules: opens 8 AM, closing time varies, no collecting, no dogs.
 - Our own measurement from NOAA data: see TESTING.md.
 
 ## Ideas considered
