@@ -2,6 +2,8 @@
 
 **The tide table is not the ocean.** Ebbsight shows which animals you will actually be able to find in the tide pools at Fitzgerald Marine Reserve (Moss Beach, on the San Francisco Peninsula), using what the sea is doing now, not only what was calculated in advance.
 
+**Live:** https://jinnat55.github.io/ebbsight/
+
 Built for the Peninsula Innovation Hackathon.
 
 ## The everyday problem
